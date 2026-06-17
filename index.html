@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suhani Garg | Cybersecurity Portfolio</title>
+    <meta name="description" content="Portfolio of Suhani Garg, Cybersecurity student.">
+    <!-- Google Fonts for Terminal and Sans-serif typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. DESIGN TOKENS & VARIABLES --- */
+        :root {
+            /* Cyber-noir theme */
+            --bg-dark: #07070b; /* Deep terminal background */
+            --bg-card: #0c0c14; /* Slightly lighter card background */
+            --bg-nav: rgba(7, 7, 11, 0.85); /* Blurred nav */
+            
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            
+            --accent-purple: #9d4edd; /* Neon Purple */
+            --accent-purple-glow: rgba(157, 78, 221, 0.4);
+            --accent-green: #00ff88; /* Terminal Green for small details */
+            
+            --border-color: rgba(157, 78, 221, 0.2);
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'Fira Code', monospace; /* Terminal aesthetics */
+            
+            --transition: all 0.3s ease;
+        }
+
+        /* --- 2. GLOBAL RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Subtle grid background for cyber feel */
+            background-image: 
+                linear-gradient(rgba(157, 78, 221, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(157, 78, 221, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        ::selection {
+            background: var(--accent-purple);
+            color: #fff;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-purple);
+        }
+
+        /* --- 3. TYPOGRAPHY & UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 120px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-mono);
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-title::before {
+            content: '>';
+            color: var(--accent-purple);
+            text-shadow: 0 0 10px var(--accent-purple-glow);
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--border-color), transparent);
+            margin-left: 1rem;
+        }
+
+        .mono {
+            font-family: var(--font-mono);
+        }
+
+        .purple-text {
+            color: var(--accent-purple);
+            text-shadow: 0 0 15px var(--accent-purple-glow);
+        }
+
+        /* --- 4. NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-bracket {
+            color: var(--accent-purple);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-purple);
+            text-shadow: 0 0 8px var(--accent-purple-glow);
+        }
+
+        .nav-links a span {
+            color: var(--accent-purple);
+            margin-right: 0.3rem;
+            font-size: 0.8rem;
+        }
+
+        .mobile-toggle {
+            display: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- 5. HERO SECTION --- */
+        .hero {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-intro {
+            font-family: var(--font-mono);
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .hero-name {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .terminal-box {
+            background: #000;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--accent-green);
+            margin-bottom: 2.5rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .terminal-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 20px;
+            background: #111;
+            border-bottom: 1px solid #333;
+        }
+        
+        .terminal-box::after {
+            content: 'bash - suhani_garg';
+            position: absolute;
+            top: 2px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            color: #666;
+        }
+
+        .terminal-content {
+            margin-top: 15px;
+        }
+
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: transparent;
+            color: var(--accent-purple);
+            border: 1px solid var(--accent-purple);
+            box-shadow: 0 0 10px rgba(157, 78, 221, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: rgba(157, 78, 221, 0.1);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .hero-image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .profile-placeholder {
+            width: 320px;
+            height: 320px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            position: relative;
+            z-index: 2;
+            object-fit: cover;
+            filter: grayscale(20%) contrast(110%);
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            transition: var(--transition);
+        }
+
+        .profile-placeholder:hover {
+            filter: grayscale(0%) contrast(100%);
+            border-color: var(--accent-purple);
+            box-shadow: 0 0 30px var(--accent-purple-glow);
+        }
+
+        .image-backdrop {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 320px;
+            height: 320px;
+            border: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            z-index: 1;
+            transition: var(--transition);
+        }
+
+        .hero-image-container:hover .image-backdrop {
+            top: 10px;
+            left: 10px;
+        }
+
+        /* --- 6. ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 4rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .about-text p strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .about-terminal {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .terminal-line {
+            font-family: var(--font-mono);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .terminal-key {
+            color: var(--accent-purple);
+        }
+
+        .terminal-val {
+            color: var(--text-muted);
+        }
+
+        .terminal-val.string {
+            color: var(--accent-green);
+        }
+
+        /* --- 7. SKILLS SECTION --- */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 2px;
+            background: var(--accent-purple);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            border-color: rgba(157, 78, 221, 0.5);
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .skill-card:hover .skill-icon {
+            color: var(--accent-purple);
+            text-shadow: 0 0 15px var(--accent-purple-glow);
+        }
+
+        .skill-name {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skill-bar-bg {
+            width: 100%;
+            height: 6px;
+            background: #222;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            height: 100%;
+            background: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-purple);
+            transform: translateX(-100%);
+            transition: transform 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        .skill-card.animate .skill-bar-fill {
+            transform: translateX(0);
+        }
+
+        /* --- 8. PROJECTS & EXPERIENCE --- */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .project-row:nth-child(even) {
+            grid-template-columns: 1fr 1fr;
+            direction: rtl;
+        }
+
+        .project-row:nth-child(even) .project-info {
+            direction: ltr;
+        }
+
+        .project-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-visual i {
+            font-size: 5rem;
+            color: rgba(157, 78, 221, 0.2);
+            transition: var(--transition);
+        }
+
+        .project-row:hover .project-visual i {
+            color: var(--accent-purple);
+            transform: scale(1.1);
+        }
+        
+        .project-visual::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, transparent, rgba(157, 78, 221, 0.1));
+        }
+
+        .project-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .project-type {
+            font-family: var(--font-mono);
+            color: var(--accent-purple);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .project-desc {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px -15px rgba(0,0,0,0.7);
+            position: relative;
+            z-index: 2;
+        }
+
+        .project-tech {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- 9. EDUCATION & ACHIEVEMENTS --- */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .edu-column h3 {
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .edu-column h3 i {
+            color: var(--accent-purple);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2.5rem;
+            border-left: 1px solid var(--border-color);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 5px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 2px solid var(--accent-purple);
+        }
+
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-list {
+            list-style: none;
+        }
+
+        .achievement-list li {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .achievement-list li:hover {
+            border-color: var(--accent-purple);
+            transform: translateX(10px);
+        }
+
+        .achievement-list li i {
+            color: var(--accent-purple);
+            font-size: 1.2rem;
+        }
+
+        /* --- 10. CONTACT --- */
+        .contact-section {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-icon {
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            color: var(--accent-purple);
+            transform: translateY(-5px);
+            text-shadow: 0 0 10px var(--accent-purple-glow);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* --- 11. ANIMATIONS & RESPONSIVE --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-tagline {
+                margin: 0 auto 2rem;
+            }
+            .terminal-box {
+                text-align: left;
+            }
+            .about-grid, .project-row, .project-row:nth-child(even), .edu-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-row:nth-child(even) {
+                direction: ltr;
+            }
+            .hero-image-container {
+                margin-top: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 250px;
+                height: 100vh;
+                background: var(--bg-card);
+                flex-direction: column;
+                padding: 3rem 2rem;
+                transition: 0.4s;
+                border-left: 1px solid var(--border-color);
+            }
+            .nav-links.nav-active {
+                right: 0;
+            }
+            .mobile-toggle {
+                display: block;
+            }
+            .hero-name {
+                font-size: 3rem;
+            }
+            .profile-placeholder {
+                width: 250px; height: 250px;
+            }
+            .image-backdrop {
+                width: 250px; height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">suhani<span class="logo-bracket">()</span></a>
+            <ul class="nav-links">
+                <li><a href="#about"><span>01.</span> About</a></li>
+                <li><a href="#skills"><span>02.</span> Skills</a></li>
+                <li><a href="#projects"><span>03.</span> Projects</a></li>
+                <li><a href="#education"><span>04.</span> Education</a></li>
+                <li><a href="#contact"><span>05.</span> Contact</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main class="container">
+        <section id="hero" class="hero">
+            <div class="hero-text reveal">
+                <span class="hero-intro">Hello, World! I am</span>
+                <h1 class="hero-name">Suhani Garg.</h1>
+                <h2 class="hero-title">Cybersecurity Student.</h2>
+                
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <span>> System.out.println("Thinking like a hacker.");</span><br>
+                        <span class="typing-effect">> Build like an engineer.</span>
+                    </div>
+                </div>
+
+                <p class="hero-tagline">
+                    I'm a computer science student specializing in Cyber Security, bridging the gap between secure software development and threat analysis.
+                </p>
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+            </div>
+            
+            <div class="hero-image-container reveal">
+                <div class="image-backdrop"></div>
+                <!-- Profile picture placeholder: using the provided image or a fallback -->
+                <img src="./IMG_20260215_140700181.jpg" onerror="this.src='https://via.placeholder.com/400x400/0c0c14/9d4edd?text=Suhani+Garg'" alt="Suhani Garg" class="profile-placeholder">
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2 class="section-title reveal">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>
+                        I am an aspiring Computer Science student specializing in <strong>Cyber Security</strong> based in Dehradun, India. My journey into tech is driven by an intense curiosity to understand how systems operate under the hood, and more importantly, how to protect them.
+                    </p>
+                    <p>
+                        With a strong foundation in <strong>C, Java, and Python</strong>, I believe that building secure infrastructure requires thinking from both an offensive and defensive perspective. I actively engage in logical problem-solving and apply my technical knowledge through hackathons and real-world projects.
+                    </p>
+                    <p>
+                        When I'm not coding, you can find me analyzing algorithms, exploring basic data structures, or participating in events like the Model United Nations.
+                    </p>
+                </div>
+                <div class="about-terminal reveal">
+                    <div class="terminal-line"><span class="terminal-key">const</span> profile = {</div>
+                    <div class="terminal-line">&nbsp;&nbsp;name: <span class="terminal-val string">'Suhani Garg'</span>,</div>
+                    <div class="terminal-line">&nbsp;&nbsp;location: <span class="terminal-val string">'Dehradun, India'</span>,</div>
+                    <div class="terminal-line">&nbsp;&nbsp;focus: <span class="terminal-val string">'Cyber Security'</span>,</div>
+                    <div class="terminal-line">&nbsp;&nbsp;languages: [<span class="terminal-val string">'English'</span>, <span class="terminal-val string">'Hindi'</span>]</div>
+                    <div class="terminal-line">};</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+            <h2 class="section-title reveal">Technical Arsenal</h2>
+            <div class="skills-container reveal">
+                <!-- Skill 1 -->
+                <div class="skill-card">
+                    <i class="fab fa-cuttlefish skill-icon"></i>
+                    <h3 class="skill-name">C Programming</h3>
+                    <div class="skill-bar-bg">
+                        <!-- Width set inline for JS animation -->
+                        <div class="skill-bar-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-card">
+                    <i class="fab fa-python skill-icon"></i>
+                    <h3 class="skill-name">Python</h3>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-card">
+                    <i class="fab fa-java skill-icon"></i>
+                    <h3 class="skill-name">Java</h3>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <!-- Skill 4 -->
+                <div class="skill-card">
+                    <i class="fab fa-js skill-icon"></i>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <div class="skill-bar-bg">
+                        <div class="skill-bar-fill" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+            <h2 class="section-title reveal">Featured Projects</h2>
+            <div class="project-list">
+                
+                <!-- Project 1 -->
+                <div class="project-row reveal">
+                    <div class="project-visual">
+                        <i class="fas fa-money-check-alt"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">System Architecture</span>
+                        <h3 class="project-title">Banking Management System</h3>
+                        <div class="project-desc">
+                            A robust financial application developed entirely in C to manage account creation, secure transactions, and user records. Engineered with extensive file handling for efficient, persistent data storage and retrieval, emphasizing structured programming and system reliability.
+                        </div>
+                        <div class="project-tech">
+                            <span>C Language</span>
+                            <span>File Handling</span>
+                            <span>Data Structures</span>
+                        </div>
+                        <a href="https://github.com/Suh543" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-row reveal">
+                    <div class="project-visual">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-type">Cybersecurity / AI</span>
+                        <h3 class="project-title">AI Fake News Detection System</h3>
+                        <div class="project-desc">
+                            A hackathon prototype developed during the Graph-E-Thon event. Designed to identify misinformation patterns by applying basic AI classification concepts. Focused on data analysis to strengthen the integrity of digital information flows.
+                        </div>
+                        <div class="project-tech">
+                            <span>AI Concepts</span>
+                            <span>Data Analysis</span>
+                            <span>Python</span>
+                        </div>
+                        <a href="https://github.com/Suh543" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EDUCATION & ACHIEVEMENTS -->
+        <section id="education">
+            <h2 class="section-title reveal">Background & Honors</h2>
+            <div class="edu-grid">
+                
+                <!-- Education Column -->
+                <div class="edu-column reveal">
+                    <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                    <div class="timeline-item">
+                        <span class="timeline-date">Present</span>
+                        <h4 class="timeline-title">B.Tech – Computer Science (Cyber Security)</h4>
+                        <div class="timeline-subtitle">Graphic Era Deemed University</div>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">
+                            1st Semester | CGPA: 8.7. Focusing on core computer science fundamentals and secure software development.
+                        </p>
+                    </div>
+                    
+                    <h3 style="margin-top: 3rem;"><i class="fas fa-certificate"></i> Certifications</h3>
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Artificial Intelligence Certification</h4>
+                        <div class="timeline-subtitle">Industry Standard</div>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">AWS Skill Builder Certification</h4>
+                        <div class="timeline-subtitle">Cloud Infrastructure</div>
+                    </div>
+                    <div class="timeline-item">
+                        <h4 class="timeline-title">Python Programming Certification</h4>
+                        <div class="timeline-subtitle">Software Development</div>
+                    </div>
+                </div>
+
+                <!-- Achievements Column -->
+                <div class="edu-column reveal">
+                    <h3><i class="fas fa-trophy"></i> Key Achievements</h3>
+                    <ul class="achievement-list">
+                        <li>
+                            <i class="fas fa-globe"></i>
+                            <div>
+                                <strong>Delegate at Model United Nations</strong><br>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">IIT Roorkee & Working Member at Campus Committee.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-laptop-code"></i>
+                            <div>
+                                <strong>Graph-E-Thon Hackathon</strong><br>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">Active participant & prototype developer.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <strong>SuperCharge'26 Seminar</strong><br>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);">Attended tech seminar powered by Apple.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section reveal">
+            <h2 class="section-title" style="justify-content: center; margin-bottom: 2rem;">Initiate Connection</h2>
+            <p class="contact-desc">
+                Currently looking for new opportunities, collaborations, or hackathons. My inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </p>
+            <a href="mailto:gargsuhani05@email.com" class="btn btn-primary">Contact Me</a>
+            
+            <div class="social-links">
+                <a href="https://github.com/Suh543" target="_blank" class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/suhani-garg-bb174a401" target="_blank" class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:gargsuhani05@email.com" class="social-icon" aria-label="Email"><i class="far fa-envelope"></i></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Built with <i class="fas fa-bolt" style="color: var(--accent-purple);"></i> by Suhani Garg &copy; 2026</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('nav-active');
+            const icon = mobileMenu.querySelector('i');
+            if(navLinks.classList.contains('nav-active')){
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('nav-active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // 2. Navbar Blur & Shadow on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // 4. Skill Bar Animation Trigger
+        function animateSkills() {
+            var skillSection = document.getElementById("skills");
+            var skillCards = document.querySelectorAll(".skill-card");
+            var windowHeight = window.innerHeight;
+            var elementTop = skillSection.getBoundingClientRect().top;
+            
+            if (elementTop < windowHeight - 100) {
+                skillCards.forEach(card => card.classList.add("animate"));
+            }
+        }
+        window.addEventListener("scroll", animateSkills);
+        // Trigger once on load
+        animateSkills();
+    </script>
+</body>
+</html>
